@@ -1,0 +1,4 @@
+# Pinned Windows/macOS/Linux wheels for the supported Python versions.
+shapely==2.2.0
+pyproj==3.7.2; python_version == "3.11"
+pyproj==3.8.0; python_version >= "3.12"

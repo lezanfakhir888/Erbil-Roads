@@ -1,0 +1,9 @@
+{
+  "name": "erbil-road-density-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "python3 launch.py --no-browser --port 4173"
+  }
+}

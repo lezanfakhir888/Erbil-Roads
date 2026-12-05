@@ -1,0 +1,8 @@
+{
+  "title": "Erbil Road Density Atlas",
+  "default_language": "en",
+  "default_area": "erbil",
+  "default_grid_m": 500,
+  "default_port": 8000,
+  "high_density_threshold": 20
+}

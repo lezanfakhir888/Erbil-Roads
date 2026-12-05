@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Erbil Road Density Atlas</title>
+  <meta name="description" content="A bilingual research atlas on road density in Erbil, by Lezan Fakhir.">
+  <meta name="author" content="Lezan Fakhir">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="atlas-ui.css">
+</head>
+<body class="atlas-page">
+<header class="topbar">
+  <a class="brand" href="./"><span><strong data-t="brand">Erbil Road Atlas</strong><small data-t="brandSub">ROAD DENSITY RESEARCH</small></span></a>
+  <nav aria-label="Atlas">
+    <a class="nav-active" href="./" aria-current="page" data-t="dashboard">Overview</a>
+    <a href="detailed.html" data-t="detailedAnalysis">Detailed analysis</a>
+    <a href="study/v1/" data-t="releaseMethods">Data &amp; methods</a>
+    <button id="downloadNav" type="button" data-t="downloads">Downloads</button>
+  </nav>
+  <div class="header-right">
+    <div class="language" aria-label="Language"><button type="button" data-language="en" lang="en">EN</button><button type="button" data-language="ckb" lang="ckb">کوردی</button></div>
+  </div>
+</header>
+<main id="main">
+  <section class="intro">
+    <div><p class="study-kicker" data-t="researchLabel">Research atlas · Erbil, Iraq</p>
+      <h1 data-t="headline">Road density in Erbil</h1>
+      <p data-t="intro">A GIS study of how mapped roads are distributed across Erbil.</p>
+    </div>
+    <div class="intro-credit">
+      <bdi>Lezan Fakhir</bdi>
+      <span><span data-t="supervisedBy">Supervised by</span> <bdi>Ali Abdulwahid</bdi></span>
+      <button type="button" class="text-button" data-welcome-open data-t="welcome">About this study</button>
+    </div>
+  </section>
+  <noscript><p>This atlas needs JavaScript to display the maps and research measurements.</p></noscript>
+  <div class="workspace-grid">
+    <section class="map-panel panel" aria-labelledby="studyMapTitle">
+      <div class="map-heading">
+        <h2 id="studyMapTitle" tabindex="-1" data-t="mapSection">Study map</h2>
+        <button class="primary layer-button" type="button" id="openLayers" aria-controls="layerPanel" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+          <span data-t="layersTitle">Layers &amp; filters</span><span class="layer-chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <p class="layer-hint" data-t="layerHint">Use Layers &amp; filters to change street names, grid lines and road categories.</p>
+      <p id="archiveNotice" class="layer-hint" hidden><span data-t="archiveNotice">The live map uses a different release.</span>
+        <a href="study/v1/" data-t="archiveOpen">Open the archived results</a></p>
+      <section id="layerPanel" class="map-layer-panel" aria-label="Layers and filters" data-aria="layersTitle" hidden>
+        <div class="filter-grid quick-filter-grid">
+          <section aria-labelledby="displayLayers">
+            <h3 id="displayLayers" class="control-label" data-t="displayLayers">Map layers</h3>
+            <label class="switch-row street-switch"><span data-t="showLabels">Street names</span><input type="checkbox" id="labelsToggle" checked aria-describedby="streetNameHelp"></label>
+            <p id="streetNameHelp" class="micro" data-t="streetNameHelp">On by default. Zoom in to see more mapped street names.</p>
+            <label class="switch-row"><span data-t="showRoads">Show road lines</span><input type="checkbox" id="roadsToggle" checked></label>
+            <label class="switch-row"><span data-t="showGrid">Show grid edges</span><input type="checkbox" id="gridToggle" checked></label>
+
+            <p class="micro" data-t="overviewGridNote">Grid lines are clipped at the study boundary.</p>
+          </section>
+          <details class="advanced-layer-filters">
+            <summary data-t="advancedFilters">Road categories &amp; display settings</summary>
+            <div class="advanced-filter-grid">
+          <section class="layer-category" aria-labelledby="categoriesTitle">
+            <div class="label-row"><h3 id="categoriesTitle" class="control-label" data-t="roadCategories">Road categories</h3><button class="text-button" type="button" id="allGroups" data-t="all">All</button></div>
+            <div id="groupControls"></div>
+          </section>
+          <section aria-label="Display settings">
+            <div class="label-row"><label class="control-label" for="threshold" data-t="thresholdLabel">Highlight threshold</label><strong id="thresholdValue">20</strong></div>
+            <input id="threshold" type="range" min="5" max="40" step="1" value="20"><p class="micro" data-t="thresholdHelp">A comparison setting, not an engineering standard.</p>
+            <label class="control-label" for="roadWidth" data-t="roadVisibility">Road line weight</label><input id="roadWidth" type="range" min="0.7" max="2.3" step="0.1" value="1.1">
+          </section>
+            </div>
+          </details>
+        </div>
+      </section>
+      <div class="map-toolbar">
+        <label class="area-select"><span data-t="studyBoundary">Study boundary</span><select id="areaSelect" disabled></select></label>
+        <div class="grid-chooser"><span id="gridLabel" data-t="gridResolution">Grid resolution</span>
+          <div class="segmented" id="gridButtons" role="group" aria-labelledby="gridLabel">
+            <button type="button" data-grid="250" aria-pressed="false">250 m</button>
+            <button type="button" data-grid="500" class="active" aria-pressed="true">500 m</button>
+            <button type="button" data-grid="1000" aria-pressed="false">1 km</button>
+          </div>
+        </div>
+        <div class="map-view-controls">
+          <div class="map-tabs" aria-label="Map layer">
+            <button type="button" id="densityTab" class="active" aria-pressed="true" data-t="densityMap">Density map</button>
+            <button type="button" id="roadsTab" aria-pressed="false" data-t="roadMap">Road network</button>
+          </div>
+          <button type="button" class="map-control" id="fitBtn" data-t="mapFit">Fit area</button>
+          <button type="button" class="map-control" id="imageBtn" data-t="mapPNG">Save map</button>
+        </div>
+      </div>
+      <div class="map-wrap" id="mapWrap" aria-busy="true">
+        <canvas id="map" tabindex="0" aria-label="Interactive map of Erbil roads and density grid" aria-describedby="mapInstructionText keyboardMap"></canvas>
+        <canvas id="mapSelection" aria-hidden="true"></canvas>
+        <span id="keyboardMap" class="sr-only" data-t="keyboardMap"></span>
+        <div id="mapLoading" class="map-loading" role="status"><span id="loadingNote" data-t="loadingDetail">Loading the study map…</span><button type="button" class="secondary hidden" id="retryMap" data-t="retry">Try again</button></div>
+        <div class="map-north" aria-hidden="true"><svg viewBox="0 0 18 30" width="18" height="30"><text x="9" y="10" text-anchor="middle" font-family="system-ui" font-size="9" font-weight="700">N</text><path d="M9 13 14 26 9 23 4 26Z"/></svg></div>
+        <div class="zoom-tools"><button type="button" id="zoomIn" data-aria="zoomInLabel" aria-label="Zoom in">+</button><button type="button" id="zoomOut" data-aria="zoomOutLabel" aria-label="Zoom out">−</button></div>
+        <button type="button" class="map-touch-button" id="moveMap" aria-pressed="false" data-t="moveMap">Move map</button>
+        <div class="scale" id="scaleBar"></div>
+        <div id="mapTooltip" class="map-tooltip"></div>
+      </div>
+      <div id="boundaryLegend" class="modeled-notice" hidden>
+        <span class="modeled-swatch" aria-hidden="true"></span><div><strong data-t="modeledClosureLegend">Dashed line: modeled boundary closure</strong>
+          <p data-t="modeledBoundaryNote">The dashed segment encloses the study area. It is not a road and contributes no road length.</p></div>
+      </div>
+      <div id="ringMapNotice" class="ring-map-notice" hidden>
+        <div><strong id="ringMapLabel"></strong><p class="micro" data-t="ringMapNote">Outline only. The map totals and cells still use the selected study boundary.</p></div>
+        <button id="ringClear" type="button" class="text-button" data-t="ringClear">Remove outline</button>
+      </div>
+      <div class="legend map-legend" id="densityKey">
+        <div><strong data-t="densityLegend">Road density · km/km²</strong><small data-t="legendNote">Darker cells have more mapped road length per km².</small></div>
+        <div class="legend-bands" aria-label="Density bands"><div class="legend-colors" aria-hidden="true"></div><div class="legend-labels" dir="ltr"></div></div>
+      </div>
+      <div class="legend map-legend hidden" id="roadsKey">
+        <div><strong data-t="roadCategories">Road categories</strong><small data-t="roadScaleNote">Zoom in to see local and service roads.</small></div><div class="road-key-items" id="roadKeyItems"></div>
+      </div>
+      <p class="map-help" id="mapInstructionText" data-t="mapInstruction">Select a cell. Drag to pan.</p>
+      <div class="map-footer">
+        <div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a><bdi>UTM 38N</bdi></div>
+        <div id="mapCellFooter">
+          <a class="text-button" href="#ringComparison" data-t="ringCompareLink">Compare rings</a>
+          <a class="text-button" id="showInspector" href="#cellInspector"><span data-t="showInspector">Cell details</span><span id="mobileCellId"></span></a>
+          <button type="button" class="text-button" id="clearSelection" disabled data-t="clearSelection">Clear selection</button>
+        </div>
+      </div>
+    </section>
+    <aside class="insights">
+      <section class="panel inspect" id="cellInspector" data-empty="true" aria-labelledby="inspectTitle">
+        <div class="panel-heading"><h2 id="inspectTitle" tabindex="-1" data-t="cellInspector">Cell inspector</h2><bdi class="cell-id" id="cellTag">—</bdi></div>
+        <p class="micro" id="inspectHelp" data-t="inspectHelp">Select any cell on the map.</p>
+        <div class="inspect-density"><strong id="selectedDensity">—</strong><span data-t="densityUnit">km / km²</span></div>
+        <div class="inspect-pair">
+          <div><span data-t="roadLengthShort">Road length</span><strong id="selectedRoad">—</strong></div>
+          <div><span data-t="cellArea">Cell area</span><strong id="selectedArea">—</strong></div>
+        </div>
+        <p class="cell-coverage hidden" id="cellCoverage"><span data-t="coverageFraction">Cell within study area</span><bdi id="coverageValue"></bdi></p>
+        <div id="edgeNote" class="edge-note hidden" data-t="edgeNote">Boundary fragment: density uses its actual clipped area.</div>
+        <button class="primary full" id="detailCellBtn" type="button" disabled data-t="detailedAnalysis">Detailed analysis</button>
+        <div id="cellClassBars" class="cell-bars"></div>
+        <div id="streetInventory"></div>
+        <div class="compare-actions"><button type="button" id="pinA" disabled data-t="pinA">Compare as A</button><button type="button" id="pinB" disabled data-t="pinB">Compare as B</button></div>
+      </section>
+      <section class="panel share-panel"><div class="panel-heading"><h2 data-t="roadComposition">Road composition</h2><span class="micro" data-t="byLength">by length</span></div><div id="composition"></div><p class="share-note" data-t="shareNote">Based on selected categories within the study boundary.</p></section>
+    </aside>
+  <section class="stats" aria-label="Study totals">
+    <article class="stat"><div class="stat-head"><span data-t="roadLength">Mapped road length</span></div><div class="stat-value"><strong id="roadKm">—</strong><span data-t="km">km</span></div><div class="stat-sub" data-t="selectedTypes">Selected motor-road categories</div></article>
+    <article class="stat density-stat"><div class="stat-head"><span data-t="roadDensity">Road density</span></div><div class="stat-value"><strong id="density">—</strong><span data-t="densityUnit">km / km²</span></div><div class="stat-sub" data-t="densitySub">Total road length ÷ study area</div></article>
+    <article class="stat"><div class="stat-head"><span data-t="studyArea">Study area</span></div><div class="stat-value"><strong id="areaKm">—</strong><span data-t="km2">km²</span></div><div class="stat-sub" id="areaCaption">—</div></article>
+    <article class="stat"><div class="stat-head"><span data-t="analysisCells">Analysis cells</span></div><div class="stat-value"><strong id="cellCount">—</strong><span data-t="cells">cells</span></div><div class="stat-sub" id="gridCaption">—</div></article>
+  </section>
+
+    <aside class="panel controls" id="studyControls">
+      <div class="boundary-note"><span class="note-dot"></span><span id="boundaryNote" data-t="boundaryNote">OSM-derived research area, not an official municipal boundary.</span></div>
+      <div class="study-actions">
+        <a class="secondary" href="detailed.html?draw=1" data-t="customArea">Draw a custom area</a>
+        <button type="button" class="secondary" id="csvBtn" disabled data-t="downloadCsv">Export analysis CSV</button>
+        <button type="button" class="text-button" id="reportBtn" data-t="exportReport">Print research summary</button>
+      </div>
+    </aside>
+  </div>
+  <section class="panel ring-panel" id="ringComparison" aria-labelledby="ringComparisonTitle">
+    <div class="ring-panel-heading">
+      <div><h2 id="ringComparisonTitle" data-t="ringComparisonTitle">Compare the ring roads</h2>
+        <p class="micro" data-t="ringComparisonSub">Compare density by study area, using the road categories selected in Layers &amp; filters.</p></div>
+      <div class="segmented" role="group" aria-label="Ring comparison" data-aria="ringComparisonTitle">
+        <button type="button" id="ringInteriors" aria-pressed="true" data-t="ringInside">Inside rings</button>
+        <button type="button" id="ringBelts" aria-pressed="false" data-t="ringBetween">Between rings</button>
+      </div>
+    </div>
+    <p id="ringExplanation" class="ring-explanation micro" role="status"></p>
+    <table class="ring-table" aria-describedby="ringExplanation ringModelNote">
+      <thead><tr><th scope="col" data-t="studyBoundary">Study boundary</th><th scope="col" data-t="ringAreaHead">Area (km²)</th>
+        <th scope="col" data-t="ringRoadHead">Roads (km)</th><th scope="col" data-t="ringDensityHead">Density (km/km²)</th></tr></thead>
+      <tbody id="ringRows"></tbody>
+    </table>
+    <div class="ring-panel-foot">
+      <p id="ringModelNote" class="micro" data-t="ringModelNote">The 150 m result uses an assumed closure. The dashed line is not counted as a road.</p>
+      <div><button class="secondary" type="button" id="ringDownload" disabled data-t="ringCsv">Download comparison CSV</button>
+        <a class="text-button" href="study/v1/#f41" data-t="ringResearchResults">Paper results and settings</a></div>
+    </div>
+    <p id="ringMessage" class="micro" role="status"></p>
+  </section>
+
+  <section class="bottom-grid">
+    <article class="panel distribution"><div class="panel-heading"><div><h2 data-t="densityDistribution">How road density is distributed</h2><p class="micro" data-t="distributionSub">Land area in each density band</p></div><span class="tag" data-t="km2">km²</span></div><div id="histogram"></div><div class="distribution-footer"><span><i></i><span data-t="aboveThreshold">Area above your threshold</span></span><strong id="aboveThreshold">—</strong></div></article>
+    <article class="panel rankings"><div class="panel-heading"><div><h2 data-t="highestDensity">Cells with the highest density</h2><p class="micro" data-t="rankingNote">Fragments smaller than 25% of a full cell are excluded here.</p></div></div><div class="rank-head"><span data-t="cell">Cell</span><span data-t="roadKm">Road km</span><span data-t="densityShort">Density</span></div><div id="rankings"></div></article>
+    <article class="panel comparison"><div class="panel-heading"><div><h2 data-t="compareAreas">Compare two cells</h2><p class="micro" data-t="compareHelp">Select a cell and pin it as A or B.</p></div><button id="resetCompare" class="text-button" data-t="reset">Reset</button></div><div class="comparison-pickers"><label><span data-t="chooseA">Cell A</span><select id="cellASelect"></select></label><label><span data-t="chooseB">Cell B</span><select id="cellBSelect"></select></label></div><div class="compare-pick-actions"><button class="secondary" id="pickA" data-t="pickA">Pick A on map</button><button class="secondary" id="pickB" data-t="pickB">Pick B on map</button></div><div class="compare-boxes"><div id="compareA" class="compare-box"></div><div id="compareB" class="compare-box"></div></div><p id="comparisonText" class="compare-text"></p></article>
+  </section>
+  <section class="research-desk panel" id="researchDesk"><div class="research-heading"><div><h2 data-t="researchDesk">Research & evidence</h2><p data-t="researchIntro">Understand the measurements, inspect the evidence, and build a defensible report.</p></div><button class="secondary" id="notesBtn" data-t="exportNotes">Export research notes</button></div><nav class="research-tabs" id="researchTabs"></nav><div id="researchContent"></div></section>
+  <footer class="page-footer">
+    <div><strong data-t="brand">Erbil Road Atlas</strong><span><span data-t="researchBy">Research by</span> <bdi>Lezan Fakhir</bdi> · <span data-t="supervisedBy">Supervised by</span> <bdi>Ali Abdulwahid</bdi></span></div>
+    <div><span id="snapshotText"></span><a class="text-button" href="detailed.html#engineHelp" data-t="getLocalEngine">Get the open-source GIS engine</a><button type="button" class="text-button" id="sourceBtn" data-t="dataSources">Data and limitations</button></div>
+  </footer>
+</main>
+<dialog id="infoDialog"><div class="dialog-header"><h2 id="dialogTitle"></h2><button id="closeDialog" type="button" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

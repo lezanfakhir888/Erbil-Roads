@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import{DETAIL_TEXT}from'../dist/detail_i18n.js';
+import{shapeGeometry,areaOf,geometryBounds,heatColor,HEAT_STOPS,roadDisplayName}from'../dist/detail_map.js';
+test('complete English/Sorani detail-page translation parity',()=>{assert.deepEqual(Object.keys(DETAIL_TEXT.en).sort(),Object.keys(DETAIL_TEXT.ckb).sort());for(const value of Object.values(DETAIL_TEXT.ckb))assert.ok(typeof value==='string'&&value.length);});
+test('drawing a rectangle measures the requested extent in metric coordinates',()=>{const g=shapeGeometry({kind:'rectangle',corners:[[400000,4000000],[400800,4000500]]});assert.equal(areaOf(g),400000);assert.deepEqual(geometryBounds(g),[400000,4000000,400800,4000500]);});
+test('square constrains both dimensions even when drawn backwards',()=>{const g=shapeGeometry({kind:'square',corners:[[400800,4000500],[400300,4000200]]});assert.equal(areaOf(g),250000);assert.deepEqual(geometryBounds(g),[400300,4000000,400800,4000500]);});
+test('small circles retain numerical area at large UTM coordinates',()=>{for(const radius of [1,100,500]){const g=shapeGeometry({kind:'circle',center:[400000,4000000],radius_m:radius});assert.equal(g.coordinates[0].length,513);assert.ok(Math.abs(areaOf(g)-Math.PI*radius**2)/(Math.PI*radius**2)<.00003);}});
+test('polygon preview subtracts holes independently of ring orientation',()=>{const g={type:'Polygon',coordinates:[[[0,0],[100,0],[100,100],[0,100],[0,0]],[[20,20],[40,20],[40,40],[20,40],[20,20]]]};assert.equal(areaOf(g),9600);});
+test('heat colours clamp to the explicitly displayed range',()=>{assert.equal(heatColor(0,40),HEAT_STOPS[0]);assert.equal(heatColor(40,40),HEAT_STOPS.at(-1));assert.equal(heatColor(80,40),HEAT_STOPS.at(-1));assert.match(heatColor(20,40),/^#[0-9a-f]{6}$/);});
+test('street names use original Sorani tags with transparent fallbacks',()=>{assert.equal(roadDisplayName({name:'Street',names:{ckb:'شەقام',native:'ناو'}},'ckb'),'شەقام');assert.equal(roadDisplayName({name:'Street',names:{}},'ckb'),'Street');assert.equal(roadDisplayName({name:'',names:{}},'en','Unnamed'),'Unnamed');});

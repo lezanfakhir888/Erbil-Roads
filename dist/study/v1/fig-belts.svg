@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="840" height="495" viewBox="0 0 840 495" font-family="Times New Roman, Liberation Serif, serif">
+<title>Cumulative interior and exclusive belt road density</title>
+<rect width="840" height="495" fill="#ffffff"/>
+<line x1="218.00" y1="43.00" x2="218.00" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="218.0" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">0</text>
+<line x1="298.50" y1="43.00" x2="298.50" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="298.5" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">5</text>
+<line x1="379.00" y1="43.00" x2="379.00" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="379.0" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">10</text>
+<line x1="459.50" y1="43.00" x2="459.50" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="459.5" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">15</text>
+<line x1="540.00" y1="43.00" x2="540.00" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="540.0" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">20</text>
+<line x1="620.50" y1="43.00" x2="620.50" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="620.5" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">25</text>
+<line x1="701.00" y1="43.00" x2="701.00" y2="376.00" stroke="#c6d0c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="701.0" y="406" text-anchor="middle" fill="#182e2e" font-size="20" font-weight="400">30</text>
+<text x="35" y="86" text-anchor="start" fill="#182e2e" font-size="26" font-weight="700">60 m</text>
+<rect x="218.00" y="59.00" width="457.94" height="18.00" fill="#528579" stroke="none"/>
+<text x="684.9406370378426" y="74" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">28.44</text>
+<rect x="218.00" y="83.00" width="457.94" height="18.00" fill="#9b6549" stroke="none"/>
+<text x="684.9406370378426" y="98" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">28.44</text>
+<text x="35" y="165" text-anchor="start" fill="#182e2e" font-size="26" font-weight="700">100 m</text>
+<rect x="218.00" y="138.00" width="421.84" height="18.00" fill="#528579" stroke="none"/>
+<text x="648.8438717017395" y="153" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">26.20</text>
+<rect x="218.00" y="162.00" width="414.82" height="18.00" fill="#9b6549" stroke="none"/>
+<text x="641.820383524113" y="177" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">25.77</text>
+<text x="35" y="244" text-anchor="start" fill="#182e2e" font-size="26" font-weight="700">120 m</text>
+<rect x="218.00" y="217.00" width="375.19" height="18.00" fill="#528579" stroke="none"/>
+<text x="602.1922593792984" y="232" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">23.30</text>
+<rect x="218.00" y="241.00" width="335.45" height="18.00" fill="#9b6549" stroke="none"/>
+<text x="562.4542782841318" y="256" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">20.84</text>
+<text x="35" y="323" text-anchor="start" fill="#182e2e" font-size="26" font-weight="700">150 m*</text>
+<rect x="218.00" y="296.00" width="221.40" height="18.00" fill="#528579" stroke="none"/>
+<text x="448.40155638826786" y="311" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">13.75</text>
+<rect x="218.00" y="320.00" width="163.31" height="18.00" fill="#9b6549" stroke="none"/>
+<text x="390.3076896195471" y="335" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">10.14</text>
+<text x="763" y="406" text-anchor="end" fill="#182e2e" font-size="18" font-weight="400">km/km²</text>
+<rect x="35.00" y="432.00" width="24.00" height="13.00" fill="#528579" stroke="none"/>
+<text x="67" y="445" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">Cumulative interior</text>
+<rect x="288.00" y="432.00" width="24.00" height="13.00" fill="#9b6549" stroke="none"/>
+<text x="320" y="445" text-anchor="start" fill="#182e2e" font-size="20" font-weight="400">Exclusive belt</text>
+<text x="35" y="477" text-anchor="start" fill="#536461" font-size="18" font-weight="400">* Outer boundary includes a hypothetical closure.</text>
+</svg>
