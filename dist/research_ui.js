@@ -1,6 +1,6 @@
 export const UI_TEXT = {
   en: {
-    releaseMethods: 'Data & methods', archiveNotice: 'The live map uses a different release.', archiveOpen: 'Open the archived results', ringCompareLink: 'Compare rings',
+    releaseMethods: 'Research figures', archiveNotice: 'The live map uses a different release.', archiveOpen: 'Open the archived results', ringCompareLink: 'Compare rings',
     ringComparisonTitle: 'Compare the ring roads', ringComparisonSub: 'Compare density by study area, using the road categories selected in Layers & filters.',
     ringInside: 'Inside rings', ringBetween: 'Between rings', ringAreaHead: 'Area (km²)', ringRoadHead: 'Roads (km)', ringDensityHead: 'Density (km/km²)',
     insideRingHelp: 'Each ring includes the rings inside it. Do not add these totals.', betweenRingHelp: 'Each belt includes only the area and roads between the named boundaries. The first row is the area inside 60 m.',
@@ -47,7 +47,7 @@ export const UI_TEXT = {
     engineExtract: ', then extract the ZIP.',
     engineRunWindows: 'On Windows, double-click',
     engineRunUnix: 'On macOS or Linux, open a terminal in the extracted folder and run',
-    engineOpenLocal: 'Keep the terminal open. Open the local address it prints, then select Detailed analysis.',
+    engineOpenLocal: 'Keep the terminal open. Open the address it prints to start Detailed Analysis.',
     engineFirstRun: 'The first run needs internet to install the GIS packages. After setup, analysis works offline with the bundled data.',
     engineManualGuide: 'Read the setup and analysis guide',
     agentEngineTitle: 'Set up with an AI assistant',
@@ -73,6 +73,7 @@ export const UI_TEXT = {
     welcomeTitle: 'Research on road density in Erbil',
     welcomeDesc: 'This atlas measures mapped motor-road length per square kilometre. Explore the maps, compare 250 m to 1 km grids, and see how the results were calculated.',
     welcomeEnter: 'Open the atlas',
+    welcomeFigures: 'See the research figures and charts',
     welcomeEnterDetail: 'Open detailed analysis',
     plateTitle: 'Study area · Inside the 120 m Ring Road',
     collegeEmblem: 'Emblem of the College of Engineering, Salahaddin University–Erbil',
@@ -120,7 +121,7 @@ export const UI_TEXT = {
     zoomOutLabel: 'Zoom out'
   },
   ckb: {
-    releaseMethods: 'داتا و ڕێباز', archiveNotice: 'نەخشەی ئێستا وەشانێکی جیاواز بەکاردەهێنێت.', archiveOpen: 'بینینی ئەنجامە ئەرشیفکراوەکان', ringCompareLink: 'بەراوردی بازنەکان',
+    releaseMethods: 'نەخشە و هێڵکاریی توێژینەوە', archiveNotice: 'نەخشەی ئێستا وەشانێکی جیاواز بەکاردەهێنێت.', archiveOpen: 'بینینی ئەنجامە ئەرشیفکراوەکان', ringCompareLink: 'بەراوردی بازنەکان',
     ringComparisonTitle: 'بەراوردی بازنەشەقامەکان', ringComparisonSub: 'چڕیی ناوچەکان بەراورد بکە؛ پۆلە هەڵبژێردراوەکان لە چین و فلتەرەکان بەکاردێن.',
     ringInside: 'ناو بازنەکان', ringBetween: 'نێوان بازنەکان', ringAreaHead: 'ڕووبەر (کم²)', ringRoadHead: 'ڕێگا (کم)', ringDensityHead: 'چڕی (کم/کم²)',
     insideRingHelp: 'هەر بازنەیەک بازنەکانی ناو خۆی دەگرێتەوە؛ ئەم کۆیانە کۆ مەکەرەوە.', betweenRingHelp: 'هەر پشتێنەیەک تەنها زەوی و ڕێگای نێوان سنوورەکان دەگرێتەوە. ڕیزی یەکەم ناو ٦٠ مەترییە.',
@@ -167,7 +168,7 @@ export const UI_TEXT = {
     engineExtract: '، پاشان فایلە ZIPەکە دەربهێنە.',
     engineRunWindows: 'لە ویندۆز دوو کرتە بکە لە',
     engineRunUnix: 'لە macOS یان Linux تێرمیناڵ لە فۆڵدەری دەرهێنراو بکەرەوە و ئەمە بنووسە:',
-    engineOpenLocal: 'تێرمیناڵەکە مەداخە. ئەو ناونیشانە ناوخۆییە بکەرەوە کە پیشانت دەدات، پاشان شیکردنەوەی ورد هەڵبژێرە.',
+    engineOpenLocal: 'تێرمیناڵەکە مەداخە. بۆ دەستپێکردنی شیکردنەوەی ورد، ئەو ناونیشانە ناوخۆییە بکەرەوە کە پیشانت دەدات.',
     engineFirstRun: 'لە یەکەم جێبەجێکردندا ئینتەرنێت بۆ دامەزراندنی پاکێجەکانی GIS پێویستە. پاشان شیکردنەوە بە داتای ناو پڕۆژەکە بێ ئینتەرنێت کار دەکات.',
     engineManualGuide: 'خوێندنەوەی ڕێنمایی دامەزراندن و شیکردنەوە',
     agentEngineTitle: 'دامەزراندن بە یاریدەدەری زیرەکی دەستکرد',
@@ -193,6 +194,7 @@ export const UI_TEXT = {
     welcomeTitle: 'توێژینەوەیەک لەبارەی چڕیی ڕێگا لە هەولێر',
     welcomeDesc: 'ئەم ئەطلەسە درێژیی ڕێگا نەخشەکراوەکانی ئۆتۆمبێل بۆ هەر کیلۆمەترێکی چوارگۆشە دەپێوێت. نەخشەکان و خانەکانی ٢٥٠ مەتر تا ١ کیلۆمەتر ببینە و ڕێگای هەژمارکردن بپشکنە.',
     welcomeEnter: 'کردنەوەی ئەطلەس',
+    welcomeFigures: 'بینینی نەخشە و هێڵکارییەکانی توێژینەوە',
     welcomeEnterDetail: 'کردنەوەی شیکردنەوەی ورد',
     plateTitle: 'ناوچەی توێژینەوە · ناو بازنەشەقامی ١٢٠ مەتری',
     collegeEmblem: 'نیشانی کۆلێژی ئەندازیاری، زانکۆی سەلاحەدین–هەولێر',
@@ -268,10 +270,11 @@ function isInternalNavigation() {
   if (previous.origin !== location.origin) return false;
   const directory = new URL('.', import.meta.url).pathname;
   if (!previous.pathname.startsWith(directory)) return false;
-  return ['', 'index', 'index.html', 'detailed', 'detailed.html'].includes(previous.pathname.slice(directory.length));
+  const path = previous.pathname.slice(directory.length);
+  return ['', 'index', 'index.html', 'detailed', 'detailed.html', 'study'].includes(path) || path.startsWith('study/');
 }
 
-export function installWelcome({ onLanguage, detailed = false }) {
+export function installWelcome({ onLanguage, detailed = false, studyURL = new URL('./study/', import.meta.url).href }) {
   const modal = document.createElement('dialog');
   modal.className = 'atlas-welcome';
   modal.id = 'welcomeScreen';
@@ -296,8 +299,9 @@ export function installWelcome({ onLanguage, detailed = false }) {
           <div><dt data-t="researchBy">Research by</dt><dd><bdi>Lezan Fakhir</bdi></dd></div>
           <div><dt data-t="supervisedBy">Supervised by</dt><dd><bdi>Ali Abdulwahid</bdi></dd></div>
         </dl>
-        <form method="dialog">
+        <form method="dialog" class="welcome-actions">
           <button class="primary welcome-enter" value="enter" autofocus data-t="${detailed ? 'welcomeEnterDetail' : 'welcomeEnter'}"></button>
+          <a class="welcome-figures" href="${studyURL}" data-t="welcomeFigures">See the research figures and charts</a>
         </form>
       </div>
       <figure class="welcome-plate">

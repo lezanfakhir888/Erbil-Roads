@@ -1,4 +1,4 @@
-"""Create a local GIS environment, then launch the complete offline atlas."""
+"""Create a local GIS environment, then launch the offline Detailed Analysis engine."""
 from __future__ import annotations
 
 import os

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detailed Analysis · Erbil Road Atlas</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="detail.css"><link rel="stylesheet" href="atlas-ui.css"><meta name="description" content="Custom polygon, circle and grid-cell engineering analysis of real Erbil roads. Bilingual English and Kurdish Sorani."><meta name="author" content="Lezan Fakhir"></head>
 <body class="detail-page">
-<header class="topbar"><a class="brand" href="./"><span><strong data-t="brand">Erbil Road Atlas</strong><small data-t="brandSub">ROAD DENSITY RESEARCH</small></span></a><nav aria-label="Atlas"><a href="./" data-t="dashboard">Dashboard</a><a href="detailed.html" class="nav-active" aria-current="page" data-t="detailed">Detailed analysis</a><a href="./#researchDesk" data-t="researchDesk">Research & evidence</a></nav><div class="header-right"><div class="language"><button type="button" data-language="en" lang="en">EN</button><button type="button" data-language="ckb" lang="ckb">کوردی</button></div></div></header>
+<header class="topbar"><a class="brand" href="./"><span><strong data-t="brand">Erbil Road Atlas</strong><small data-t="brandSub">ROAD DENSITY RESEARCH</small></span></a><nav aria-label="Atlas"><a href="detailed.html" class="nav-active" aria-current="page" data-t="detailed">Detailed analysis</a><a href="https://lezan-erbil-roads.pages.dev/study/" data-t="releaseMethods">Research figures</a></nav><div class="header-right"><div class="language"><button type="button" data-language="en" lang="en">EN</button><button type="button" data-language="ckb" lang="ckb">کوردی</button></div></div></header>
 <main>
 <section class="detail-intro">
   <div><p class="study-kicker" data-t="detailEyebrow">Research atlas · Custom analysis</p>
@@ -18,7 +18,7 @@
     <h2 id="localEngineTitle" data-t="localEngineTitle">Run Detailed Analysis on your computer</h2>
     <p data-t="localEngineSummary">The download includes the Python engine and the Erbil road data. Use it to draw a boundary, measure road density, and export maps and results. No account or API key is needed.</p>
     <div class="local-engine-links">
-      <a class="primary" id="engineDownload" href="https://github.com/lezanfakhir888/Erbil-Roads/archive/refs/tags/v1.0.0.zip" data-t="engineDownload">Download project ZIP</a>
+      <a class="primary" id="engineDownload" href="https://github.com/lezanfakhir888/Erbil-Roads/archive/refs/tags/v1.1.0.zip" data-t="engineDownload">Download project ZIP</a>
       <a class="secondary" id="engineRepository" href="https://github.com/lezanfakhir888/Erbil-Roads" data-t="engineRepository">View source on GitHub</a>
     </div>
   </header>
@@ -28,10 +28,10 @@
       <ol>
         <li><span data-t="engineInstall">Install</span> <a href="https://www.python.org/downloads/" data-t="enginePythonVersion">Python 3.11 or newer</a><span data-t="engineExtract">, then extract the ZIP.</span></li>
         <li><span data-t="engineRunWindows">On Windows, double-click</span> <bdi><code>run.bat</code></bdi>. <span data-t="engineRunUnix">On macOS or Linux, open a terminal in the extracted folder and run</span> <bdi><code>python3 launch.py</code></bdi>.</li>
-        <li data-t="engineOpenLocal">Keep the terminal open. Open the local address it prints, then select Detailed analysis.</li>
+        <li data-t="engineOpenLocal">Keep the terminal open. Open the local address it prints. It opens directly to Detailed Analysis.</li>
       </ol>
       <p class="micro" data-t="engineFirstRun">The first run needs internet to install the GIS packages. After setup, analysis works offline with the bundled data.</p>
-      <a href="https://github.com/lezanfakhir888/Erbil-Roads/blob/main/START_HERE.md" data-t="engineManualGuide">Read the setup and analysis guide</a>
+      <a href="https://github.com/lezanfakhir888/Erbil-Roads/blob/main/README.md" data-t="engineManualGuide">Read the setup and analysis guide</a>
     </section>
     <section aria-labelledby="agentEngineTitle">
       <h3 id="agentEngineTitle" data-t="agentEngineTitle">Set up with an AI assistant</h3>
@@ -91,7 +91,7 @@
 <article class="panel report-card"><h3 data-t="qualityTitle">How complete are the mapped attributes?</h3><p class="micro" data-t="qualitySub"></p><div id="tagTable" class="detail-table-wrap"></div></article>
 <div class="report-pair"><article class="panel report-card"><h3 data-t="calculationsTitle">Calculations you can reproduce</h3><div id="liveCalculations"></div><p class="micro" data-t="calculationNote"></p><p class="micro" data-t="boundaryRule"></p></article><article class="panel report-card"><h3 data-t="qualityChecks">Accounting and reproducibility</h3><div id="qaTable" class="detail-table-wrap"></div><p class="micro" data-t="circleApprox"></p><p class="micro" data-t="precisionNote"></p></article></div>
 <article class="panel report-card"><h3 data-t="studyComparison">Context: different research zones</h3><p class="micro" data-t="studyComparisonSub"></p><div id="contextTable" class="detail-table-wrap"></div></article>
-<article class="panel report-card detail-methods"><h3 data-t="methodsTitle">Methods, evidence and engineering interpretation</h3><p data-t="methodsText"></p><p data-t="engineeringText"></p><p data-t="gridNote"></p><h4 data-t="countsTitle">Exactly what is counted</h4><p data-t="countWarning"></p><h4 data-t="references">Sources and reference methods</h4><div id="detailReferences"></div><a class="secondary" href="./#researchDesk" data-t="openReferences">Open full research guidance</a></article>
+<article class="panel report-card detail-methods"><h3 data-t="methodsTitle">Methods, evidence and engineering interpretation</h3><p data-t="methodsText"></p><p data-t="engineeringText"></p><p data-t="gridNote"></p><h4 data-t="countsTitle">Exactly what is counted</h4><p data-t="countWarning"></p><h4 data-t="references">Sources and reference methods</h4><div id="detailReferences"></div><a class="secondary" href="https://lezan-erbil-roads.pages.dev/study/#sources" data-t="openReferences">Open full research guidance</a></article>
 <div class="report-bottom-actions"><button class="secondary" id="detailJsonBtn" data-t="exportJSON">Analysis JSON</button><button class="secondary" id="detailNotesBtn" data-t="exportNotes">Research notes</button><button class="text-button" id="newAreaBtn" data-t="selectNew">Draw another area</button><p class="micro" data-t="packageHint"></p></div>
 </section>
 <footer class="page-footer"><div><strong data-t="brand">Erbil Road Atlas</strong><span><span data-t="researchBy">Research by</span> <bdi>Lezan Fakhir</bdi> · <span data-t="supervisedBy">Supervised by</span> <bdi>Ali Abdulwahid</bdi></span></div><div><span data-t="college">College of Engineering</span><span data-t="university">Salahaddin University–Erbil</span></div></footer>

@@ -480,7 +480,7 @@ async function init() {
   }
 }
 
-installWelcome({ onLanguage: setLang, detailed: true });
+installWelcome({ onLanguage: setLang, detailed: true, studyURL: 'https://lezan-erbil-roads.pages.dev/study/' });
 init();
 // Refit measured maps to their print dimensions before the browser captures them.
 window.addEventListener('beforeprint', () => { for (const map of Object.values(maps)) { map.resize(); map.draw(); } });

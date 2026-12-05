@@ -125,7 +125,15 @@ body :is(.intro, .detail-intro, .welcome-copy) .study-kicker {
 .welcome-credits { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 15px; border-top: 1px solid var(--rule); padding-top: 13px; margin: 0 0 18px; }
 .welcome-credits dt { color: var(--muted-ink); font-size: 12px; margin-bottom: 2px; }
 .welcome-credits dd { font-size: 15px; font-weight: 700; line-height: 1.25; margin: 0; }
+.welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 15px; }
 .atlas-welcome .welcome-enter { padding-inline: 18px; min-height: 46px; }
+.welcome-figures {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
+  color: var(--accent); font-size: 13px; font-weight: 700; line-height: 1.3;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.welcome-figures:hover { color: var(--ink); }
+.welcome-figures:focus-visible { outline-offset: 4px; }
 .welcome-plate { display: flex; flex-direction: column; justify-content: center; min-width: 0; margin: 0; background: #193238; }
 .welcome-plate img { display: block; width: 100%; height: auto; }
 .welcome-plate figcaption {

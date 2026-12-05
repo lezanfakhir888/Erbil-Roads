@@ -30,13 +30,6 @@ export async function loadGrid(atlas, area, grid) {
   return zone.grids[grid] ??= await loadMapAsset('grid/' + area + '-' + grid + '.json');
 }
 
-export async function loadCellInventory(atlas, area, grid, cell) {
-  const col = Math.floor(cell.col / atlas.inventory_block);
-  const row = Math.floor(cell.row / atlas.inventory_block);
-  const block = await loadMapAsset('inventory/' + area + '-' + grid + '-' + col + '-' + row + '.json');
-  return block[cell.id];
-}
-
 export async function localEngine() {
   try {
     const response = await fetch(new URL('./api/health', import.meta.url), {

@@ -36,23 +36,6 @@ test('the atlas can open with less than 550 kB of map JSON before any road tiles
   assert.ok(bytes < 550_000, String(bytes));
 });
 
-test('the lazy OSM inventory matches exact selected way counts and first names', () => {
-  const roadsByWay = new Map();
-  for (const road of archive.roads) if (!roadsByWay.has(road.way)) roadsByWay.set(road.way, road);
-  for (const [area, zone] of Object.entries(archive.areas)) for (const [grid, cells] of Object.entries(zone.grids)) {
-    for (const raw of [cells[0], cells[Math.floor(cells.length / 2)], cells.at(-1)]) {
-      const col = Math.floor(raw.col / catalog.inventory_block), row = Math.floor(raw.row / catalog.inventory_block);
-      const [counts, names] = read('map/inventory/' + [area, grid, col, row].join('-') + '.json')[raw.id];
-      const ways = new Set(raw.way_ids);
-      GROUPS.forEach((g, i) => {
-        const original = [...roadsByWay.values()].filter(r => ways.has(r.way) && r.group === g);
-        assert.equal(counts[i], original.length);
-        assert.deepEqual(names[i].map(n => n[0]), original.slice(0, 12).map(r => r.way));
-      });
-    }
-  }
-});
-
 test('tile selection excludes out-of-view and absent tiles', () => {
   const known = new Set(['0-0', '0-1', '1-0', '1-2', '4-1']);
   assert.deepEqual(tileKeys([400, 600, 3700, 2200], [0, 0], 2000, known).sort(), ['0-0', '0-1', '1-0']);
